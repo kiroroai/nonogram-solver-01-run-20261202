@@ -9,10 +9,10 @@ function ls(b,k,n){
  for(let j=0;j<=m;j++)for(let t=0;t<=(j<m?b[j]:0);t++){
   const s=off[j]+t;
   if(!t){T0[s]=s;if(j<m)T1[s]=off[j]+1;}
-  else{if(t<b[j-1])T1[s]=off[j]+t+1;if(t==b[j-1])T0[s]=off[j];}
+  else{if(t<b[j])T1[s]=off[j]+t+1;if(t==b[j])T0[s]=off[j+1];}
  }
  const F=new Uint8Array((n+1)*S),B=new Uint8Array((n+1)*S);
- F[0]=1;B[n*S+off[m]]=1;
+ F[0]=1;B[n*S+off[m]]=1;if(m)B[n*S+off[m-1]+b[m-1]]=1;
  for(let p=0;p<n;p++)for(let s=0;s<S;s++)if(F[p*S+s]){
   if(k[p]!==1){const t=T0[s];if(t>=0)F[(p+1)*S+t]=1;}
   if(k[p]!==0){const t=T1[s];if(t>=0)F[(p+1)*S+t]=1;}
